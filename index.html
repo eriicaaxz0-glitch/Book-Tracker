@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Tracker</title>
+  <!-- مسیر CSS آماده GitHub Pages -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>📖</h2>
+    <nav>
+      <a class="active" data-panel="home">🏠</a>
+      <a data-panel="books">📚</a>
+      <a data-panel="timer">⏱️</a>
+      <a data-panel="notification">🔖</a>
+      <a data-panel="settings">⚙️</a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main" id="mainContent">
+    <header class="topbar">
+      <input id="searchInput" type="text" placeholder="Search book name or author..." />
+      <button id="openModal">+ Add Book</button>
+    </header>
+
+    <section class="books" id="booksGrid"></section>
+
+    <footer class="footer">
+      <p>Made by Erica</p>
+    </footer>
+  </main>
+
+  <!-- Right sidebar -->
+  <aside class="rightbar">
+    <h3>Your Progress</h3>
+    <p id="stats">Books: 0 • Avg progress: 0%</p>
+  </aside>
+</div>
+
+<!-- Book Modal -->
+<div class="modal hidden" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Add a Book</h3>
+    <input id="titleInput" placeholder="Title" />
+    <input id="authorInput" placeholder="Author" />
+    <input id="progressInput" type="number" min="0" max="100" placeholder="Progress %" />
+    <input id="coverFileInput" type="file" accept="image/*" />
+    <div class="actions">
+      <button id="saveBookBtn">Save</button>
+      <button id="closeModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-content">
+    <h3>Settings</h3>
+    <p>Theme / Preferences here</p>
+    <div class="actions">
+      <button id="closeSettings">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- مسیر JS آماده GitHub Pages -->
+<script src="./js/main.js"></script>
+</body>
+</html>

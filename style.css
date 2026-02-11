@@ -1,0 +1,99 @@
+:root{
+  --pink-bg:#fff1f6;
+  --pink-card:#ffe4ef;
+  --pink-accent:#ff7aa2;
+  --ink:#2b2b2b;
+  --soft:#f6f6f8;
+  --shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box;font-family:system-ui, -apple-system, Arial,sans-serif;}
+body{margin:0; background:var(--pink-bg); color:var(--ink);}
+
+.app{
+  display:grid;
+  grid-template-columns:72px 1fr 320px;
+  gap:18px; padding:18px; min-height:100vh;
+}
+
+.sidebar{
+  display:flex; flex-direction:column; align-items:center;
+  padding:12px; background:var(--soft); border-radius:22px; box-shadow:var(--shadow);
+}
+.sidebar h2{margin:6px 0 14px}
+.sidebar nav a{
+  display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:14px; margin:6px 0;
+  background:var(--pink-bg); cursor:pointer; opacity:.7; font-size:20px; transition:.2s;
+}
+.sidebar nav a:hover{opacity:1; transform:scale(1.1);}
+.sidebar nav a.active{background:var(--pink-card); opacity:1;}
+
+.main{padding:16px; background:var(--pink-bg); border-radius:22px; box-shadow:var(--shadow); display:flex; flex-direction:column; min-height:100%;}
+.topbar{display:flex; gap:10px; align-items:center;}
+.topbar input{
+  flex:1; padding:12px 14px; border-radius:14px; border:1px solid #eee; background:#fafafa;
+}
+.topbar button{
+  padding:12px 14px; border-radius:14px; border:0; cursor:pointer;
+  background:linear-gradient(135deg,#ff9fbf,#ff6f9f); color:white; font-weight:700;
+  box-shadow:0 8px 20px rgba(255,111,159,.35);
+}
+
+.books{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:14px; margin-top:16px; flex:1;
+}
+
+.book-card{
+  background:linear-gradient(180deg,#fff,#fff1f6);
+  border-radius:18px; padding:10px; box-shadow:var(--shadow);
+  transition:.2s transform, .2s box-shadow;
+}
+.book-card:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.18);}
+.book-card img{
+  width:100%; height:200px; object-fit:cover; border-radius:14px;
+}
+.book-card strong{display:block; margin-top:6px;}
+.book-card small{opacity:.7;}
+
+.progress{height:8px; background:#eee; border-radius:999px; overflow:hidden; margin-top:6px;}
+.progress>div{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,#ff9fbf,#ff6f9f);
+}
+
+.book-actions{display:flex; gap:8px; margin-top:8px;}
+.book-actions button{
+  flex:1; padding:8px 10px; border-radius:12px; border:0; cursor:pointer; font-weight:600;
+}
+.edit-btn{background:#ffd1e1;}
+.delete-btn{background:#ff5c7c; color:#fff;}
+
+.rightbar{padding:16px; background:var(--pink-bg); border-radius:22px; box-shadow:var(--shadow);}
+.rightbar h3{margin-top:6px;}
+
+.modal{
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center; backdrop-filter: blur(4px);
+}
+.hidden{display:none;}
+.modal-content{
+  width:92%; max-width:380px; background:#fff; border-radius:22px; padding:16px; box-shadow:var(--shadow);
+}
+.modal-content input{
+  width:100%; padding:12px 12px; border-radius:12px; border:1px solid #eee; margin:6px 0;
+}
+.actions{display:flex; gap:8px; margin-top:10px;}
+.actions button{
+  flex:1; padding:10px 12px; border-radius:12px; border:0; cursor:pointer; font-weight:700;
+}
+#saveBookBtn{background:linear-gradient(135deg,#ff9fbf,#ff6f9f); color:#fff;}
+#closeModal,#closeSettings{background:#eee;}
+
+.footer{margin-top:10px; text-align:center; font-size:14px; color:var(--ink); opacity:.6;}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;}
+  .sidebar,.rightbar{display:none;}
+}
